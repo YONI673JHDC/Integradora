@@ -1,0 +1,200 @@
+/* Evita que las columnas se estiren y elimina huecos bajo los inputs */
+.row {
+  align-items: flex-start; /* alinea los hijos arriba en vez de estirarlos */
+}
+.row > div {
+  display: flex;
+  flex-direction: column; /* cada columna apila sus elementos verticalmente */
+}
+
+/* Resultados de búsqueda en Home */
+#search-results {
+  display: none;
+  gap: 12px;
+  margin-top: 12px;
+  grid-template-columns: 1fr;
+}
+#search-results .card {
+  background: var(--card);
+  padding: 12px;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(203,55,125,0.04);
+  transition: transform .12s ease;
+  cursor: pointer;
+}
+#search-results .card:hover { transform: translateY(-3px); }
+#search-results .small { color: var(--muted); font-size:13px; }
+
+.contact {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.contact-info {
+  background: var(--card, #f8f8f8);
+  padding: 15px;
+  border-radius: 10px;
+}
+.contact-info img {
+  filter: none;
+}
+@media (max-width: 768px) {
+  .contact {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+
+/* payments-styles.css - estilos para la sección de pagos */
+#payments .cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+#payments .card {
+  background: linear-gradient(180deg, #ffffff 0%, #fbfbfb 100%);
+  border: 1px solid #ececec;
+  border-radius: 12px;
+  padding: 14px;
+  box-shadow: 0 6px 18px rgba(12,25,40,0.06);
+  transition: transform .14s ease, box-shadow .14s ease, border-color .14s ease;
+  position: relative;
+  min-height: 90px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+#payments .card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 34px rgba(12,25,40,0.08);
+  border-color: #e0e7ff;
+  cursor: pointer;
+}
+#payments .card h3 {
+  margin: 0 0 6px 0;
+  font-size: 16px;
+  letter-spacing: -0.2px;
+}
+#payments .card .small {
+  margin: 0;
+  color: #555;
+  font-size: 13px;
+}
+#payments .card.paid {
+  border: 1px solid rgba(47,157,80,0.18);
+  background: linear-gradient(180deg, #f6fff6 0%, #ffffff 100%);
+}
+#payments .paid-badge {
+  background: #2f9d50;
+  color: white;
+  padding: 4px 10px;
+  border-radius: 14px;
+  font-size: 12px;
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  box-shadow: 0 4px 12px rgba(47,157,80,0.12);
+}
+
+/* modal action buttons override */
+#__payments_modal_card .modal-action {
+  border: 1px solid #e6e9ef;
+  background: #fff;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+#__payments_modal_card .modal-action[primary] {
+  background: #4f46e5;
+  color: white;
+  border-color: transparent;
+}
+
+/* toast */
+#__payments_toast {
+  transition: opacity .25s ease;
+  opacity: 0;
+}
+
+/* QR small view if inserted inline */
+.__payments-inline-qr {
+  display:flex;
+  gap:10px;
+  align-items:center;
+}
+
+/* responsive smaller text */
+@media (max-width:420px){
+  #payments .card { padding: 12px; }
+  #__payments_modal_card { padding: 14px; }
+}
+
+
+
+
+
+/* pf-payments.css — Estilos formales y modernos (namespace: pf-) */
+.pf-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin-top:12px; }
+.pf-card { background:linear-gradient(180deg,#fff,#fbfdff); border:1px solid #e6eef8; border-radius:12px; padding:16px; box-shadow:0 8px 24px rgba(12,25,40,0.06); transition:transform .14s ease, box-shadow .14s ease; position:relative; cursor:pointer; }
+.pf-card:hover { transform:translateY(-6px); box-shadow:0 18px 40px rgba(12,25,40,0.08); }
+.pf-card h3{ margin:0 0 6px;font-size:16px;color:#0f1724; font-weight:600; }
+.pf-card .small{ margin:0;color:#475569;font-size:13px; }
+
+/* Badge pagado */
+.pf-paid-badge{ position:absolute; top:10px; right:10px; background:#0f1724; color:#fff; padding:6px 10px; border-radius:999px; font-size:12px; box-shadow:0 6px 18px rgba(15,23,36,0.12); }
+
+/* Modal backdrop */
+#pf-modal-back{ position:fixed; inset:0; display:none; align-items:center; justify-content:center; background:linear-gradient(180deg, rgba(2,6,23,0.45), rgba(2,6,23,0.55)); z-index:14000; }
+
+/* Modal card */
+#pf-modal{ width:100%; max-width:680px; background:#ffffff; border-radius:12px; padding:18px; box-shadow:0 30px 80px rgba(2,6,23,0.6); color:#0b1220; font-family:inherit; }
+#pf-modal header{ display:flex; align-items:flex-start; justify-content:space-between; gap:12px; }
+#pf-modal h2{ margin:0; font-size:20px; letter-spacing:-0.2px; }
+#pf-modal p.lead{ margin:8px 0 0 0; color:#475569; font-size:13px; }
+
+/* Body */
+#pf-modal .pf-body{ margin-top:12px; display:grid; gap:12px; }
+
+/* Form inputs */
+.pf-field{ display:flex; flex-direction:column; gap:6px; }
+.pf-field label{ font-size:13px; color:#334155; }
+.pf-field input, .pf-field select, .pf-field textarea{ padding:10px 12px; border-radius:8px; border:1px solid #e6eef8; font-size:14px; outline:none; background:#fbfdff; color:#0b1220; }
+.pf-field input:focus, .pf-field textarea:focus, .pf-field select:focus{ box-shadow:0 8px 20px rgba(79,70,229,0.08); border-color: rgba(79,70,229,0.6); }
+
+/* Actions */
+.pf-actions{ display:flex; gap:10px; justify-content:flex-end; margin-top:6px; flex-wrap:wrap; }
+.pf-btn{ padding:10px 14px; border-radius:10px; border:1px solid #e6eef8; background:#fff; cursor:pointer; font-size:14px; }
+.pf-btn.primary{ background:linear-gradient(90deg,#4f46e5,#6366f1); color:#fff; border-color:transparent; box-shadow:0 8px 22px rgba(79,70,229,0.14); }
+.pf-btn.ghost{ background:transparent; }
+
+/* QR image */
+.pf-qr { display:flex; gap:12px; align-items:center; }
+.pf-qr img{ width:160px; height:160px; border-radius:10px; border:1px solid #eef2ff; padding:6px; background:white; }
+
+/* helper small text */
+.pf-note{ font-size:13px; color:#64748b; }
+
+/* toast */
+#pf-toast{ position:fixed; left:50%; transform:translateX(-50%); bottom:22px; background:#0b1220; color:#fff; padding:10px 14px; border-radius:10px; opacity:0; transition:opacity .18s ease; z-index:15000; }
+
+/* tooltip simple for badge */
+.pf-paid-badge[title]{ cursor:help; }
+
+/* responsive */
+@media (max-width:540px){
+  .pf-qr img{ width:120px; height:120px; }
+  #pf-modal{ padding:14px; }
+}
+
+.order-entregado {
+  background: #d4ffd4 !important;
+  border-left: 6px solid #55c455 !important;
+}
+.filter-bar {
+  margin-bottom: 12px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}

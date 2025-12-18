@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Login - LavaFeliz</title>
+
+<style>
+
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #fbe1ec; /* rosita pastel */
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Caja del login */
+.login-box {
+    background: linear-gradient(180deg, #f8d6e5, #f7c6dd);
+    width: 380px;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+/* Logo */
+.login-box img {
+    width: 110px;
+    margin-bottom: 10px;
+}
+
+/* Título */
+.login-box h2 {
+    color: #6b3a4a;
+    margin-bottom: 20px;
+}
+
+/* Inputs */
+input {
+    width: 90%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 10px;
+    border: 2px solid #f3b8d2;
+    outline: none;
+    font-size: 15px;
+    background: #ffffffc9;
+    color: #6b3a4a;
+}
+
+input:focus {
+    border-color: #d07fa2;
+}
+
+/* Botón */
+button {
+    width: 95%;
+    padding: 12px;
+    background: #ffb7d5;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    color: #6b3a4a;
+    font-size: 16px;
+    font-weight: bold;
+    margin-top: 15px;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #ffc8e1;
+}
+
+</style>
+</head>
+<body>
+
+<div class="login-box">
+
+    <img src="img/Logo.jpeg" alt="Logo">
+
+    <h2>Iniciar Sesión</h2>
+
+   <form action="validar.php" method="POST">
+    <input type="text" name="usuario" placeholder="Usuario" required>
+    <input type="password" name="password" placeholder="Contraseña" required>
+    <button type="submit">Acceder</button>
+</form>
+
+</div>
+
+</body>
+</html>
